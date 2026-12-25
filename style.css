@@ -56,3 +56,4 @@ strong{font-size:11px;letter-spacing:1px}
 }
 @media(min-width:851px) and (max-width:1050px){.copy strong{font-size:11px;letter-spacing:1px}}
 a[href^="https"]{text-decoration:underline;text-underline-offset:3px}
+article strong{display:block;margin:8px 0 14px;letter-spacing:.04em;font-size:16px}article h3{line-height:1.15}
