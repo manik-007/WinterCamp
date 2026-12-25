@@ -1,0 +1,505 @@
+@font-face {
+  font-family: Fredoka;
+  src: url(/fredoka.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+body:not(.admin) {
+  --ink: #10365c;
+  --gold: #15486b;
+  --red: #b73917;
+  --cream: #fff;
+  --blue: #e4f5ff;
+  background: #fff;
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+.brand,
+.hero h2,
+.panel h1,
+.panel h2,
+#clock b {
+  font-family: Fredoka, system-ui, sans-serif;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+a:hover,
+.paper a:hover {
+  color: #af3616;
+}
+header {
+  background: white;
+  color: var(--ink);
+  padding: 16px 7%;
+  border: none;
+  font-weight: bold;
+}
+.brand {
+  font-size: clamp(21px, 2vw, 34px);
+}
+.announcement {
+  background: #10365c;
+  color: white;
+  border: 0;
+}
+.btn,
+button,
+.play {
+  border: none;
+  color: white;
+  background: #10365c;
+  border-radius: 40px;
+  box-shadow: none;
+}
+.btn:hover,
+button:hover {
+  background: #1b537a;
+  color: white;
+  box-shadow: none;
+}
+.hero {
+  padding: 4.5vw 7% 6vw;
+  min-height: 44vw;
+}
+.scenery {
+  background: #b0ddf7 url(/camp.webp) center/100% 100% no-repeat;
+  animation: none;
+}
+.hero:after {
+  display: none;
+}
+.intro {
+  text-align: left;
+  width: 40%;
+  text-shadow: none;
+}
+.intro h1 {
+  font-size: clamp(85px, 10vw, 195px);
+  line-height: 0.84;
+  color: #10365c;
+  margin: 22px 0 1.5vw;
+}
+.intro h1 span {
+  display: inline;
+  color: #e64b22;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+.intro h1 span:before,
+.intro h1 span:after {
+  display: none;
+}
+.intro p {
+  margin: 0;
+  max-width: 24em;
+  font-size: clamp(16px, 1.32vw, 24px);
+  line-height: 1.45;
+}
+.eyebrow,
+.date {
+  color: #10365c;
+  animation: none;
+}
+.date {
+  display: block;
+  margin: 15px 0 23px;
+  font-size: clamp(15px, 1.1vw, 23px);
+}
+.intro .actions {
+  justify-content: start;
+  gap: 14px;
+}
+.intro .btn,
+.play,
+.final .btn {
+  background: #cd3916;
+  box-shadow: 0 4px #992910;
+  padding: 14px 24px;
+}
+.intro .outline {
+  background: #ffffffc9;
+  color: #10365c;
+  box-shadow: 0 4px #78a6c7;
+}
+.intro .outline:hover {
+  background: white;
+}
+#motion {
+  z-index: 2;
+}
+#about {
+  padding: 0 6% 65px;
+  background: white;
+}
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 28px 0;
+  font-size: 20px;
+}
+#clock {
+  margin: 0;
+}
+#clock,
+#clock b {
+  color: var(--ink);
+}
+#clock div + div {
+  border-color: #a7cce2;
+}
+#about > p,
+.tale {
+  max-width: 720px;
+  margin: auto;
+}
+.tale {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 18px;
+  border-radius: 26px;
+  background: #e1f3ff;
+  padding: 18px 22px;
+  color: var(--ink);
+}
+#about .tale {
+  margin: 16px auto 48px;
+}
+.tale strong {
+  color: #0f557b;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tale p {
+  margin: 4px 0;
+  line-height: 1.4;
+}
+.guide-pic {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px white;
+}
+.listen {
+  font-size: 14px;
+  padding: 6px 14px;
+  min-height: 38px;
+}
+.listen:hover {
+  transform: none;
+}
+.night,
+.paper,
+.inside .panel {
+  background: #f1f9ff;
+  color: var(--ink);
+  box-shadow: none;
+}
+.night {
+  background: #fff;
+}
+small,
+.paper small,
+#quest small {
+  color: #a93416;
+}
+#activities {
+  max-width: 1100px;
+}
+#activities:before {
+  display: none;
+}
+.day,
+.day:nth-child(even) {
+  display: flex;
+  gap: 6%;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 66px;
+  text-align: left;
+  padding: 0;
+  scroll-margin-top: 50px;
+}
+.day:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.photo {
+  width: 42%;
+  flex: none;
+  position: relative;
+  transform: rotate(-2deg);
+  border: 10px solid white;
+  box-shadow: 0 12px 30px #15476b22;
+  border-radius: 24px;
+}
+.day:nth-child(even) .photo {
+  transform: rotate(2deg);
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 15px;
+}
+.photo span {
+  position: absolute;
+  top: 16px;
+  left: -18px;
+  background: #10365c;
+  border-radius: 8px;
+  color: white;
+  font: bold 22px Fredoka;
+  padding: 6px 18px;
+}
+.day h3 {
+  font-size: clamp(30px, 3vw, 51px);
+  margin: 0 0 18px;
+}
+.day .guide-pic {
+  width: 65px;
+  height: 65px;
+}
+.day .tale {
+  background: white;
+  border: 1px solid #cbe7f6;
+}
+.day ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+.day li:before {
+  content: "✦ ";
+  color: #d54519;
+}
+#trail img {
+  border-color: white;
+}
+#trail a:hover {
+  color: #10365c;
+}
+#trail a.current img {
+  outline: 3px solid #fa673c;
+}
+#quest {
+  color: var(--ink);
+  background: white;
+  border: 5px solid #bbdff4;
+  border-radius: 30px;
+}
+#answers button {
+  border: 1px solid #96c9ec;
+  background: #eaf7ff;
+  color: #10365c;
+}
+#answers button:hover {
+  background: #c6e9ff;
+}
+.close {
+  background: transparent;
+  color: var(--ink);
+}
+.grid article {
+  border-radius: 30px;
+  border: 0;
+  background: #e6f5ff;
+}
+.grid article:nth-child(even) {
+  background: #fff0dc;
+}
+#faq img {
+  border-radius: 28px;
+  max-width: 100%;
+}
+details {
+  border-color: #c6e2ef;
+}
+.final {
+  background: #acdaf3 url(/camp.webp) center/cover;
+  text-align: left;
+  padding: 7%;
+}
+.final h2,
+.final p {
+  width: 38%;
+  max-width: 560px;
+}
+footer {
+  background: #10365c;
+  color: white;
+}
+footer a:hover {
+  color: #ffbb7b;
+}
+.inside .guide img {
+  border-radius: 50%;
+}
+.inside {
+  background: #d9f1ff;
+}
+@media (max-width: 1100px) {
+  .intro {
+    width: 42%;
+  }
+  .hero {
+    padding: 4vw 5% 6vw;
+  }
+  .intro .btn {
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+  .intro h1 {
+    font-size: 9.5vw;
+  }
+}
+@media (max-width: 1000px) {
+  header {
+    padding: 12px 4%;
+  }
+  #menu {
+    color: var(--ink);
+  }
+  #nav {
+    background: white;
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    padding: 35px 5% 68vw;
+    display: block;
+  }
+  .scenery {
+    background:
+      linear-gradient(#b8e2fa, transparent) center bottom 51vw/100% 17vw
+        no-repeat,
+      url(/camp.webp) right bottom/160% auto no-repeat,
+      #b8e2fa;
+  }
+  .intro {
+    width: 100%;
+    text-align: center;
+  }
+  .intro h1 {
+    font-size: clamp(78px, 17vw, 120px);
+    margin: 20px 0;
+  }
+  .intro p {
+    margin: auto;
+  }
+  .intro .actions {
+    justify-content: center;
+  }
+  .intro .actions .btn {
+    width: auto;
+  }
+  .day,
+  .day:nth-child(even) {
+    flex-direction: column;
+    gap: 28px;
+    max-width: 510px;
+  }
+  .photo {
+    width: 90%;
+    max-width: 350px;
+  }
+  .tale {
+    align-items: start;
+    gap: 13px;
+    padding: 16px;
+  }
+  .guide-pic,
+  .day .guide-pic {
+    width: 48px;
+    height: 48px;
+  }
+  .countdown {
+    gap: 6px;
+  }
+  #clock {
+    width: 100%;
+  }
+  .final {
+    background: var(--blue);
+    text-align: center;
+  }
+  .final h2,
+  .final p {
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 500px) {
+  .brand {
+    font-size: 16px;
+  }
+  header {
+    gap: 5px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .intro .actions {
+    gap: 8px;
+  }
+  .intro .actions .btn {
+    padding: 12px 13px;
+    font-size: 13px;
+  }
+  .date {
+    font-size: 14px;
+  }
+  .tale {
+    font-size: 15px;
+    padding: 13px;
+  }
+  .tale strong {
+    font-size: 11px;
+  }
+  .announcement {
+    font-size: 11px;
+  }
+}
+#silence {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 5;
+  padding: 10px 18px;
+  box-shadow: 0 3px 18px #19395542;
+  border: 2px solid white;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  #motion {
+    bottom: auto;
+    top: 56%;
+    left: auto;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 440px) {
+  #motion {
+    top: auto;
+    bottom: 8px;
+  }
+}
+@media print {
+  #silence {
+    display: none;
+  }
+}
+#about .tale{margin-bottom:10px}
+#about .tip{font-size:15px;margin-bottom:48px}

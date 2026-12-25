@@ -132,7 +132,7 @@
     current = i;
     const [title, options, correct, explanation] = puzzles[i];
     $("#chapter").textContent = "Challenge " + (i + 1) + " of 5";
-    $("#badge").src = "/day" + i + ".webp";
+    $("#badge").src = "/scene" + i + ".webp";
     $("#quest-title").textContent = title;
     answers.replaceChildren();
     next.hidden = true;

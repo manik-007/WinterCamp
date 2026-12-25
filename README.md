@@ -69,3 +69,7 @@ The suite exercises phone and desktop submissions, validation, private photo and
 The Git-connected Vercel project builds public HTML from the shared EJS view and event.js with npm run build. vercel.json selects dist and clean URLs. Use the repository root, Node 24 and the Other preset. The canonical site is https://wintercamp.girlsleadingtech.com. No secrets or database are required for this build. To test the adventure, run python -m http.server 4590 -d dist and run python journey_test.py in a second terminal. Set CAMP_URL to check a deployed build.
 
 This target serves public information, challenges, links to the organiser’s Airtable form and draft policy pages. It does not run Express or use the local admin settings, private media or database. Challenge progress is in memory only. For native registrations deploy the full Node service described above with durable storage, complete policy approval, and route the site to that service. Airtable responses are separate from the native dashboard. Manage form closure, consent, access and deletion in Airtable. Update build.js and redeploy when registration closes. Never upload a database to Vercel.
+
+## Snow trail
+
+The home page uses the original snowy cabin artwork and Fredoka font. Six opt-in, AI-generated Santa narration clips play from the site itself. No visitor audio is captured. The story copy in views/page.ejs matches public/story0.mp3 through story5.mp3. To test chapter switching and stop controls, run python story_test.py with the same static test server as journey_test.py.
