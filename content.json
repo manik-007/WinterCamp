@@ -1,0 +1,398 @@
+{
+  "fields": [
+    {
+      "key": "studentName",
+      "label": "Student's full name",
+      "options": [],
+      "optional": false,
+      "multi": false,
+      "step": 0
+    },
+    {
+      "key": "age",
+      "label": "Student's age",
+      "options": [8, 9, 10, 11, 12, 13, 14, 15],
+      "optional": false,
+      "multi": false,
+      "step": 0
+    },
+    {
+      "key": "classLevel",
+      "label": "Which class are you currently studying in?",
+      "options": [
+        "Class 3",
+        "Class 4",
+        "Class 5",
+        "Class 6",
+        "Class 7",
+        "Class 8",
+        "Class 9",
+        "Class 10",
+        "Class 11",
+        "Other / Homeschooled"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 0
+    },
+    {
+      "key": "city",
+      "label": "City and state",
+      "options": [],
+      "optional": true,
+      "multi": false,
+      "step": 0
+    },
+    {
+      "key": "preferredLanguage",
+      "label": "Preferred session language",
+      "options": ["English", "Hindi", "Both English and Hindi", "Other"],
+      "optional": false,
+      "multi": false,
+      "step": 0
+    },
+    {
+      "key": "interests",
+      "label": "What activities do you enjoy the most?",
+      "options": [
+        "Drawing and painting",
+        "Reading books",
+        "Playing sports",
+        "Singing and dancing",
+        "Coding and technology",
+        "Science experiments",
+        "Solving puzzles",
+        "Storytelling",
+        "Gaming",
+        "Making new friends",
+        "Other"
+      ],
+      "optional": false,
+      "multi": true,
+      "step": 2
+    },
+    {
+      "key": "learningGoals",
+      "label": "What would you love to learn during Winter Camp?",
+      "options": [
+        "Public speaking",
+        "Artificial intelligence",
+        "Creative thinking",
+        "Leadership",
+        "Teamwork",
+        "Storytelling",
+        "Problem-solving",
+        "Digital skills",
+        "Exploring new hobbies",
+        "Making new friends"
+      ],
+      "optional": false,
+      "multi": true,
+      "step": 2
+    },
+    {
+      "key": "speakingConfidence",
+      "label": "How comfortable are you speaking in front of others?",
+      "options": [
+        "Very comfortable",
+        "Somewhat comfortable",
+        "I feel a little nervous",
+        "I would like to improve",
+        "I prefer listening"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 2
+    },
+    {
+      "key": "previousCampExperience",
+      "label": "Have you attended an online camp or workshop before?",
+      "options": ["Yes", "No", "Not sure"],
+      "optional": false,
+      "multi": false,
+      "step": 2
+    },
+    {
+      "key": "aiFamiliarity",
+      "label": "How familiar are you with artificial intelligence?",
+      "options": [
+        "I have never heard about it",
+        "I have heard about it but never used it",
+        "I know a little about it",
+        "I have explored it with adult supervision",
+        "I am very curious to learn more"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 2
+    },
+    {
+      "key": "favouriteActivity",
+      "label": "Which magical activity excites you the most?",
+      "options": [
+        "Exploring my superpowers",
+        "Speaking and storytelling",
+        "Inventing something new",
+        "Solving mysteries and puzzles",
+        "Participating in a talent show",
+        "All of them"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "magicalSuperpower",
+      "label": "If you could have one magical superpower, what would it be?",
+      "options": [
+        "Flying",
+        "Teleportation",
+        "Talking to animals",
+        "Time travel",
+        "Invisibility",
+        "Super intelligence",
+        "Healing others",
+        "Creating anything I imagine"
+      ],
+      "optional": true,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "participationPreference",
+      "label": "How do you prefer participating in activities?",
+      "options": [
+        "Individually",
+        "In small teams",
+        "In larger groups",
+        "A combination of everything",
+        "I am not sure yet"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "availability",
+      "label": "Can you attend all five days of Winter Camp?",
+      "options": [
+        "Yes",
+        "Most likely",
+        "Only on selected days",
+        "Not sure yet"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "deviceType",
+      "label": "Which device will you use to attend?",
+      "options": [
+        "Laptop",
+        "Desktop computer",
+        "Smartphone",
+        "Tablet",
+        "Shared family device"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "referralSource",
+      "label": "How did you hear about Winter Camp?",
+      "options": [
+        "School or teacher",
+        "Parent or family member",
+        "Friend",
+        "WhatsApp",
+        "Instagram",
+        "LinkedIn",
+        "Girls Leading Tech",
+        "Community partner",
+        "Other"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "additionalMessage",
+      "label": "Is there anything you are particularly excited to learn or share?",
+      "options": [],
+      "optional": true,
+      "multi": false,
+      "step": 3
+    },
+    {
+      "key": "guardianName",
+      "label": "Parent or guardian's full name",
+      "options": [],
+      "optional": false,
+      "multi": false,
+      "step": 4
+    },
+    {
+      "key": "guardianRelationship",
+      "label": "Relationship with the student",
+      "options": [
+        "Mother",
+        "Father",
+        "Legal guardian",
+        "Other authorised guardian"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 4
+    },
+    {
+      "key": "guardianEmail",
+      "label": "Parent or guardian's email address",
+      "options": [],
+      "optional": false,
+      "multi": false,
+      "step": 4
+    },
+    {
+      "key": "guardianPhone",
+      "label": "Parent or guardian's phone number",
+      "options": [],
+      "optional": false,
+      "multi": false,
+      "step": 4
+    },
+    {
+      "key": "adultAvailability",
+      "label": "Will an adult be available during the camp if assistance is needed?",
+      "options": [
+        "Yes",
+        "Available nearby",
+        "I need to discuss arrangements with the organisers"
+      ],
+      "optional": false,
+      "multi": false,
+      "step": 4
+    },
+    {
+      "key": "accessibilityPreference",
+      "label": "Does your child require any accessibility or participation accommodations?",
+      "options": [
+        "No",
+        "Yes, please contact me privately",
+        "Prefer to discuss with the organisers"
+      ],
+      "optional": true,
+      "multi": false,
+      "step": 4
+    },
+    {
+      "key": "communicationPreference",
+      "label": "Preferred communication channel",
+      "options": ["Email", "WhatsApp through parent or guardian", "Either"],
+      "optional": false,
+      "multi": false,
+      "step": 4
+    }
+  ],
+  "days": [
+    [
+      "Discover Yourself",
+      "The Hall of Discovery",
+      [
+        "Creative introductions",
+        "Icebreakers",
+        "Discover your superpower",
+        "Virtual scavenger hunt",
+        "Vision board creation"
+      ]
+    ],
+    [
+      "Find Your Voice",
+      "The Chamber of Voices",
+      [
+        "Public speaking",
+        "Storytelling",
+        "Impromptu speaking",
+        "Creative debates",
+        "Communication challenges"
+      ]
+    ],
+    [
+      "Future Explorers",
+      "The Enchanted Innovation Lab",
+      [
+        "Introduction to AI",
+        "Facilitator-led technology demonstrations",
+        "Digital safety",
+        "Design your own robot",
+        "Pitch your invention"
+      ]
+    ],
+    [
+      "Little Leaders",
+      "The Tower of Courage",
+      [
+        "Leadership challenges",
+        "Team problem-solving",
+        "Virtual escape room",
+        "Paper tower challenge",
+        "Kindness activity"
+      ]
+    ],
+    [
+      "The Grand Finale",
+      "The Great Celebration Hall",
+      [
+        "Winter Camp mega quiz",
+        "Talent showcase",
+        "Project presentations",
+        "Awards and recognitions",
+        "Closing ceremony"
+      ]
+    ]
+  ],
+  "consents": [
+    "I confirm that I am the student's parent or authorised legal guardian.",
+    "I confirm that the student is aged between 8 and 15 years.",
+    "I consent to my child's participation in Winter Camp 2027.",
+    "I agree to the participation terms and child safeguarding policy.",
+    "I have read the privacy policy and consent to the necessary processing of registration information.",
+    "I consent to the use of my child's photograph for explicitly described internal camp activities.",
+    "I consent to the use of approved camp photographs or content for public promotional purposes.",
+    "I would like to receive information about future educational programmes."
+  ],
+  "avatars": [
+    "Young wizard",
+    "Young explorer",
+    "Snowman",
+    "Reindeer",
+    "Penguin",
+    "Owl",
+    "Polar bear",
+    "Magical fox"
+  ],
+  "steps": [
+    "The Young Explorer",
+    "Your Magical Portrait",
+    "Discover Your Interests",
+    "Your Adventure Preferences",
+    "Parent or Guardian Details",
+    "Review and Consent"
+  ],
+  "questions": [
+    "What is Winter Camp 2027?",
+    "Who can participate?",
+    "Is the camp completely free?",
+    "Do students need any prior experience?",
+    "Is a laptop mandatory?",
+    "What platform will be used?",
+    "What language will the sessions be conducted in?",
+    "Will students receive certificates?",
+    "Is parental consent mandatory?",
+    "How will participants be selected?",
+    "Is uploading a profile picture mandatory?",
+    "Can parents attend the final showcase?",
+    "How can parents contact the organising team?"
+  ]
+}

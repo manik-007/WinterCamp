@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Application {
+  id                         String          @id @default(uuid())
+  applicationNumber          String          @unique
+  fingerprint                String          @unique
+  studentName                String
+  age                        Int
+  classLevel                 String
+  city                       String?
+  preferredLanguage          String
+  interests                  Json
+  learningGoals              Json
+  speakingConfidence         String
+  previousCampExperience     String
+  aiFamiliarity              String
+  favouriteActivity          String
+  magicalSuperpower          String?
+  participationPreference    String
+  availability               String
+  deviceType                 String
+  referralSource             String
+  additionalMessage          String?
+  guardianName               String
+  guardianRelationship       String
+  guardianEmail              String
+  guardianPhone              String
+  adultAvailability          String
+  accessibilityPreference    String?
+  communicationPreference    String
+  avatar                     String?
+  status                     String          @default("SUBMITTED")
+  house                      String?
+  guardianVerificationStatus String          @default("PENDING")
+  guardianVerifiedAt         DateTime?
+  guardianVerifiedBy         String?
+  verifier                   AdminUser?      @relation(fields: [guardianVerifiedBy], references: [id])
+  picture                    ProfilePicture?
+  consents                   ConsentRecord[]
+  notes                      AdminNote[]
+  createdAt                  DateTime        @default(now())
+  updatedAt                  DateTime        @updatedAt
+
+  @@index([status, createdAt])
+  @@index([studentName])
+  @@index([guardianEmail])
+}
+
+model ProfilePicture {
+  id            String      @id @default(uuid())
+  applicationId String      @unique
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  storagePath   String      @unique
+  mimeType      String
+  fileSize      Int
+  createdAt     DateTime    @default(now())
+}
+
+model ConsentRecord {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  consentType   String
+  granted       Boolean
+  policyVersion String
+  createdAt     DateTime    @default(now())
+  withdrawnAt   DateTime?
+
+  @@index([applicationId])
+}
+
+model AdminUser {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         String
+  notes        AdminNote[]
+  verified     Application[]
+  sessions     Session[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Session {
+  hash    String    @id
+  adminId String
+  admin   AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expires DateTime
+}
+
+model AdminNote {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  adminId       String
+  admin         AdminUser   @relation(fields: [adminId], references: [id])
+  note          String
+  createdAt     DateTime    @default(now())
+}
+
+model EventSettings {
+  id        Int      @id @default(1)
+  config    Json
+  updatedAt DateTime @updatedAt
+}
+
+model Mentor {
+  id             String  @id @default(uuid())
+  name           String
+  designation    String
+  organisation   String
+  biography      String
+  sessionTopic   String
+  profilePicture String
+  displayOrder   Int
+  isPublished    Boolean
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  adminId    String?
+  action     String
+  targetType String
+  targetId   String
+  createdAt  DateTime @default(now())
+
+  @@index([targetId])
+}

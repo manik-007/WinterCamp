@@ -1,0 +1,39 @@
+<%if(route==='/admin/login'){%>
+<form class="card login" data-url="login"><h1>Admin sign in</h1><label>Email<input type="email" name="email" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<%}else if(summary){%>
+<h1>Camp overview</h1><div class="metrics"><%for(const [k,v] of Object.entries(summary.totals)){%><div class="card"><%=k%><h2><%=v%></h2></div><%}%></div>
+<div class="metrics"><%for(const [k,points] of Object.entries(summary.charts)){%><div class="card"><h3><%=human(k)%></h3><%for(let [label,value] of Object.entries(points)){%><p><%=label%> · <%=value%><progress max="<%=summary.totals.Applications%>" value="<%=value%>"></progress></p><%}%></div><%}%></div>
+<%if(!summary.totals.Applications){%><p>No applications yet.</p><%}%>
+<%}else if(route==='/admin/applications'){%>
+<h1>Applications</h1>
+<form class="card metrics"><label>Search<input name="q" value="<%=query.q||''%>"></label>
+<%for(const k of filters){let opts=({house:houses,status:statuses,guardianVerificationStatus:verify})[k]||fields.find(x=>x.key===k)?.options%><label><%=human(k)%>
+<%if(opts.length){%><select name="<%=k%>"><option value="">All</option><%for(const v of opts){%><option <%=query[k]==v?'selected':''%>><%=v%></option><%}%></select><%}else{%><input name="city" value="<%=query.city||''%>"><%}%></label><%}%>
+<button>Filter</button><a href="/admin/applications">Clear</a></form>
+<p><%=rows.length%> results</p>
+<%if(superuser){%><details><summary>Export options</summary><%for(let k of columns.filter(x=>!['guardianName','city','interests'].includes(x))){%><label><input class="column" type="checkbox" value="<%=k%>" checked><%=human(k)%></label><%}%></details><button id="export">Export selected or all filtered rows</button><%}%>
+<div class="table"><table><thead><tr><th>View</th><%for(let k of columns.slice(0,9)){%><th><%=human(k)%></th><%}%></tr></thead>
+<tbody><%for(const a of rows){%><tr><td><%if(superuser){%><input aria-label="Select <%=a.applicationNumber%>" type="checkbox" class="row" value="<%=a.id%>"><%}%><a href="/admin/applications/<%=a.id%>">Review</a></td><%for(let k of columns.slice(0,9)){%><td><%=k==='createdAt'?a[k].toISOString().slice(0,10):a[k]%></td><%}%></tr><%}%></tbody></table></div>
+<%}else if(application){const a=application,url='applications/'+a.id%>
+<h1><%=a.studentName%></h1><p><%=a.applicationNumber%> · <%=a.createdAt.toISOString()%></p>
+<%if(a.picture){%><img width="130" alt="Private portrait" src="/api/admin/media/<%=a.picture.id%>"><%}else if(a.avatar){%><%=icons[avatars.indexOf(a.avatar)]%> <%=a.avatar%><%}%>
+<div class="metrics"><div class="card">
+<h2>Guardian permission</h2><p><%=a.guardianVerificationStatus%> <%=a.guardianVerifiedAt?.toISOString()%> <%=a.guardianVerifiedBy%></p>
+<%if(superuser){%><form data-url="<%=url%>" data-method="PATCH" data-confirm="Confirm you independently checked the guardian’s permission and want to save this result."><label>Independent check<select name="guardianVerificationStatus"><%for(let v of verify){%><option <%=a.guardianVerificationStatus===v?'selected':''%>><%=v%></option><%}%></select></label><button>Record check</button></form><%}%>
+<form data-url="<%=url%>" data-method="PATCH"><label>Status<select name="status"><%for(let v of statuses){%><option <%=a.status===v?'selected':''%>><%=v%></option><%}%></select></label>
+<label>House after acceptance<select name="house"><option value="">Unassigned</option><%for(let v of houses){%><option <%=a.house===v?'selected':''%>><%=v%></option><%}%></select></label><button>Save decision</button></form>
+<h3>Internal notes</h3><%for(const n of a.notes){%><p><%=n.admin.name%> · <%=n.note%></p><%}%>
+<form data-url="<%=url%>" data-method="PATCH"><label>Add note<textarea name="note" maxlength="1500" required></textarea></label><button>Save note</button></form></div>
+<div class="card"><h2>Responses</h2><dl><%for(let f of fields){%><dt><%=f.label%></dt><dd><%=[].concat(a[f.key]||'—').join(', ')%></dd><%}%></dl></div>
+<div class="card"><h2>Consent history</h2><%for(const x of a.consents){%><p><%=x.consentType%><br><b><%=x.withdrawnAt?'Withdrawn '+x.withdrawnAt.toISOString():x.granted?'Granted':'Declined'%></b> · <%=x.createdAt.toISOString()%> · v<%=x.policyVersion%></p>
+<%if(x.granted&&!x.withdrawnAt){%><form data-url="<%=url%>" data-method="PATCH" data-confirm="Withdraw permission? Withdrawing required permission also withdraws the application."><input type="hidden" name="withdraw" value="<%=x.id%>"><button>Withdraw permission</button></form><%}%><%}%></div></div>
+<h2>Action history</h2><%for(const x of a.history){%><p><%=x.createdAt.toISOString()%> · <%=x.adminId||'System'%> · <%=x.action%></p><%}%>
+<%if(superuser){%><button class="danger" data-delete="<%=url%>">Delete application permanently</button><%}%>
+<%}else{%><h1>Event settings</h1><p>Use five consecutive dates. Leave the announcement blank to disable it. Update policy versions with each change. Retention runs automatically after camp and permanently deletes applications.</p>
+<form class="card" data-url="settings" data-method="PATCH" data-confirm="Save settings? Shortening retention or moving the event into the past may permanently delete records."><div class="metrics">
+<%for(const [key,v] of Object.entries(c)){if(key==='answers')continue;const type=typeof v==='boolean'?'checkbox':typeof v==='number'?'number':key.endsWith('Date')?'date':key.endsWith('Time')?'time':key==='registrationDeadline'?'datetime-local':'text'%>
+<label><%=key==='reviewed'?'Policies approved for launch':human(key)%>
+<%if(['privacy','safety','terms','eventDescription'].includes(key)){%><textarea rows="7" name="<%=key%>"><%=v%></textarea><%}else{%><input type="<%=type%>" name="<%=key%>" value="<%=v%>" <%=v===true?'checked':''%>><%}%></label><%}%></div>
+<h2>FAQs</h2><%questions.forEach((q,i)=>{%><label><%=q%><textarea name="answers"><%=c.answers[i]%></textarea></label><%})%><button>Save settings</button></form>
+<h2>Mentors</h2><p>Place approved public mentor images in public/ and enter the path, for example /mentor.webp.</p>
+<%for(const m of [...mentors,{}]){const url=m.id?'mentors/'+m.id:'mentors'%><form class="card" data-url="<%=url%>" data-method="<%=m.id?'PATCH':'POST'%>"><div class="metrics"><%for(let key of ['name','designation','organisation','sessionTopic','biography','profilePicture','displayOrder']){%><label><%=human(key)%><input required type="<%=key==='displayOrder'?'number':'text'%>" name="<%=key%>" value="<%=m[key]??(key==='displayOrder'?0:'')%>"></label><%}%><label><input type="checkbox" name="isPublished" <%=m.isPublished?'checked':''%>>Published</label></div><button><%=m.id?'Save':'Add mentor'%></button><%if(m.id){%><button type="button" data-delete="<%=url%>">Delete mentor</button><%}%></form><%}%><%}%>

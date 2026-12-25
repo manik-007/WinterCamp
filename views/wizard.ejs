@@ -1,0 +1,22 @@
+<p>A parent or legal guardian must complete this application. All answers are required unless marked optional.</p>
+<%if(!c.reviewed){%><p><b>Preview for organiser review. Use test information only.</b></p><%}%>
+<form id="wizard" autocomplete="off" data-revision="<%=revision%>" novalidate>
+<progress max="6" value="1" aria-label="Registration progress"></progress>
+<div class="milestones"><%steps.forEach((x,i)=>{%><span><%=i+1%></span><%})%></div>
+<%steps.forEach((step,i)=>{%><section class="stage" <%=i?'hidden':''%>><h2 tabindex="-1">Step <%=i+1%> · <%=step%></h2>
+<%for(const f of fields.filter(x=>x.step===i)){%>
+<fieldset data-key="<%=f.key%>"><legend><%=f.label%> <%=f.optional?'(optional)':f.multi?'(choose one or more)':''%></legend>
+<%if(f.options.length){%><div class="choices"><%for(const v of f.options){%><label><input name="<%=f.key%>" type="<%=f.multi?'checkbox':'radio'%>" value="<%=v%>" <%=f.optional||f.multi?'':'required'%>><%=v%><%=f.key==='age'?' years':''%></label><%}%></div>
+<%if(f.optional){%><button type="button" class="clear">Clear choice</button><%}%>
+<%}else{%><input name="<%=f.key%>" aria-label="<%=f.label%>" type="<%=f.key==='guardianEmail'?'email':f.key==='guardianPhone'?'tel':'text'%>" maxlength="<%=f.key==='additionalMessage'?200:f.key==='guardianEmail'?254:100%>" <%=f.optional?'':'required'%> <%-f.key==='guardianPhone'?'placeholder="+91 98765 43210"':''%>><%if(f.key==='guardianPhone'){%>Include + and the country code.<%}%><%if(f.key==='additionalMessage'){%>Up to 200 characters. Please omit medical and private details.<%}%><%}%></fieldset><%}%>
+<%if(i===1){%><fieldset data-key="avatar"><legend>Choose an avatar (optional)</legend><div class="choices"><%avatars.forEach((x,j)=>{%><label><input type="radio" name="avatar" value="<%=x%>"><%=icons[j]%> <%=x%></label><%})%></div><button class="clear" type="button">Clear choice</button></fieldset>
+<label>Or upload a private photo (optional, JPEG, PNG or WebP up to 3 MB)<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+<p>Only a square centre crop will be saved. Photos are never public. Choose a different file to replace it.</p>
+<img id="preview" hidden alt="Square portrait preview"><button type="button" hidden id="remove">Remove photo</button>
+<%}if(i===5){%><dl id="review"></dl>
+<p>Review the <a href="/terms" target="_blank">terms</a>, <a href="/privacy" target="_blank">privacy policy</a> and <a href="/safety" target="_blank">safeguarding policy</a> before signing. We verify guardian permission separately.</p>
+<%consents.forEach((x,j)=>{%><%if(j===5){%><h3>Optional permissions</h3><p>These do not affect admission. Internal photo use is limited to the camp passport. Public promotion excludes registration portraits.</p><%}%>
+<label class="check"><input type="checkbox" name="consent" <%=j<5?'required':''%>><%=x.replace('Winter Camp 2027',c.eventName)%></label><%})%><%}%>
+</section><%})%>
+<div class="actions"><button id="back" type="button" hidden>Back</button><button class="btn" id="next">Next</button></div>
+</form>
