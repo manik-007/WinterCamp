@@ -3,7 +3,13 @@ const fs = require("node:fs"),
   ejs = require("ejs"),
   event = require("./event");
 const origin = "https://wintercamp.girlsleadingtech.com";
-const c = { ...event.defaults, registrationOpen: false };
+const c = { ...event.defaults,
+  externalForm: 'https://airtable.com/appHv5TOgjkFlK6ed/pagjyXjwgopxYkfW7/form',
+  privacy: 'A parent or guardian should complete registration on Airtable. Airtable hosts the form and processes the information submitted there for the organiser. The camp website does not receive a copy of the answers. Please review the form and Airtable’s privacy policy before entering personal information. The interactive challenges do not send or store your answers.'
+};
+c.answers = [...c.answers];
+c.answers[10] = 'A real photo is optional. You do not need to provide a photo to participate.';
+
 const pages = ["/", "/register", "/privacy", "/terms", "/safety"];
 async function build() {
   fs.rmSync("dist", { recursive: true, force: true });
@@ -28,7 +34,7 @@ async function build() {
       origin,
       management: false,
       mentors: [],
-      closed: "Registration is not open yet.",
+      closed: "",
     });
     fs.writeFileSync(
       "dist/" + (route === "/" ? "index" : route.slice(1)) + ".html",
