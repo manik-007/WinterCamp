@@ -19,7 +19,7 @@ async function availability(c, d = db) {
   let { deadline, start } = timing(c);
   if (process.env.NODE_ENV === "production" && (!c.reviewed || !c.contactEmail))
     return "Registration will open after organiser review.";
-  if (!c.registrationOpen || now(c) >= deadline || now(c) >= start)
+  if (!c.registrationOpen || now(c) > deadline.endOf("minute") || now(c) >= start)
     return "Registration is closed.";
   if (
     (await d.application.count({ where: { status: "ACCEPTED" } })) >= c.capacity

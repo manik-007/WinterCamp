@@ -141,7 +141,7 @@ const schema = {};
 for (const f of fields) {
   let v =
     f.key === "age"
-      ? z.number().int().min(8).max(15)
+      ? z.number().int().min(8).max(16)
       : f.options.length
         ? z.enum(f.options)
         : f.key === "guardianEmail"
@@ -612,10 +612,10 @@ app.patch(admin + "/settings", root, async (r, s) => {
     !deadline.isValid ||
     deadline > start ||
     c.dailyEndTime <= c.dailyStartTime ||
-    start.plus({ days: 4 }).toISODate() !== c.endDate
+    start.plus({ days: 6 }).toISODate() !== c.endDate
   )
     fail(
-      "Use five consecutive days, valid hours, timezone and a deadline no later than opening class.",
+      "Use seven consecutive days, valid hours, timezone and a deadline no later than opening class.",
     );
   if (c.reviewed && !c.contactEmail)
     fail("Provide an official email before approving the policies.");

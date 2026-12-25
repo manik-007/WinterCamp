@@ -28,7 +28,7 @@ def tests(p,tmp):
  subprocess.run(['npx','prisma','migrate','deploy'],check=True,env=env)
  subprocess.run(['node','-e',"""const {db,init,defaults}=require('./base');(async()=>{
  await init()
- await db.eventSettings.update({where:{id:1},data:{config:{...defaults,startDate:'2099-01-02',endDate:'2099-01-06'}}})
+ await db.eventSettings.update({where:{id:1},data:{config:{...defaults,startDate:'2099-01-02',endDate:'2099-01-08',registrationDeadline:'2099-01-01T23:59'}}})
  for(const role of ['SUPER_ADMIN','REVIEWER'])await db.adminUser.create({data:{role,email:role.toLowerCase()+'@example.org',name:'Tester',passwordHash:require('bcryptjs').hashSync(process.env.TEST_PASS,10)}})
  })()"""],env=env,check=True)
  start()
@@ -53,12 +53,12 @@ def tests(p,tmp):
  page.goto(origin+'/register')
  revision=page.locator('#wizard').get_attribute('data-revision')
  payload={f['key']:([f['options'][0]] if f['multi'] else f['options'][0]) if f['options'] else 'Test' for f in content['fields']}
- payload.update(studentName='=Synthetic',guardianEmail='test@example.org',guardianPhone='+919999999999',permissions=[True]*5+[False]*3,revision=revision)
+ payload.update(age=16,studentName='=Synthetic',guardianEmail='test@example.org',guardianPhone='+919999999999',permissions=[True]*5+[False]*3,revision=revision)
  def apply(data=payload,img=None):
   parts={'data':json.dumps(data)}
   if img:parts['portrait']={'name':'test.webp','mimeType':'image/webp','buffer':img}
   return anon.post('/api/register',multipart=parts)
- check(apply(dict(payload,age=16)),400)
+ check(apply(dict(payload,age=17)),400)
  check(apply(dict(payload,permissions=[False]*8)),400)
  check(apply(img=b'abc'),400)
  check(apply(img=b'x'*3200000),400)

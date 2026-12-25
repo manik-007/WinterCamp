@@ -501,5 +501,92 @@ footer a:hover {
     display: none;
   }
 }
-#about .tale{margin-bottom:10px}
-#about .tip{font-size:15px;margin-bottom:48px}
+#about .tale {
+  margin-bottom: 10px;
+}
+#about .tip {
+  font-size: 15px;
+  margin-bottom: 48px;
+}
+.schedule,
+.faculty {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1150px;
+  margin: 32px auto;
+}
+.schedule article,
+.faculty article {
+  padding: 27px;
+  border-radius: 25px;
+  background: white;
+  text-align: left;
+}
+.schedule b {
+  color: #a93416;
+}
+.schedule h3,
+.faculty h3 {
+  margin: 10px 0;
+}
+.houses img {
+  width: min(80%, 184px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 4px 16px #12385c22;
+}
+.houses article:nth-child(2) {
+  background: #eee9ff;
+}
+.houses article:nth-child(3) {
+  background: #e6efff;
+}
+.houses article:nth-child(4) {
+  background: #e0f5ef;
+}
+#houses > p {
+  max-width: 670px;
+  margin: auto;
+}
+.rewards img {
+  border-radius: 12%;
+}
+.rewards li {
+  margin-bottom: 10px;
+}
+.faculty {
+  grid-template-columns: repeat(auto-fit, minmax(min(470px, 100%), 1fr));
+  max-width: 820px;
+}
+.faculty article {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.faculty img {
+  width: 35%;
+  max-width: 205px;
+  border-radius: 24px;
+}
+.faculty a {
+  font-weight: bold;
+}
+@media (max-width: 900px) {
+  .schedule {
+    grid-template-columns: 1fr;
+  }
+  .schedule article {
+    padding: 20px;
+  }
+}
+@media (max-width: 560px) {
+  .faculty article {
+    display: block;
+    text-align: center;
+  }
+  .faculty img {
+    width: 80%;
+  }
+}

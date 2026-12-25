@@ -148,7 +148,7 @@
         }
         earned.add(i);
         stamps[i].classList.add("earned");
-        stamps[i].setAttribute("aria-label", "Day " + (i + 1) + " completed");
+        stamps[i].setAttribute("aria-label", "Stop " + (i + 1) + " completed");
         buttons[i].textContent = "★ Play again";
         $("#score").textContent = earned.size + " of 5 stars collected";
         answers.replaceChildren();
@@ -174,7 +174,7 @@
   function award() {
     $("#chapter").textContent = "★ ★ ★ ★ ★";
     $("#quest-title").textContent = "Your explorer passport";
-    $("#badge").src = "/chest.webp";
+    $("#badge").src = "/rewards.webp";
     answers.replaceChildren();
     for (const day of document.querySelectorAll(".day h3")) {
       const line = document.createElement("div");

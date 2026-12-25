@@ -3,20 +3,20 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><%= c.eventName %> | <%= title %></title>
-<meta name="description" content="Join <%=c.eventName%>, a free five-day virtual winter camp for students aged 8–15. Explore creativity, AI, public speaking and leadership.">
+<meta name="description" content="Join <%=c.eventName%>, a free seven-day virtual winter camp for students aged 8–16. Explore creativity, AI, public speaking and leadership.">
 <meta property="og:title" content="<%=c.eventName%> | <%=title%>"><meta property="og:image" content="<%=origin%>/camp.webp"><meta property="og:description" content="<%=c.eventDescription%>">
 <link rel="icon" href="/mountains.svg"><link rel="stylesheet" href="/camp.css">
 <script defer src="/camp.js"></script><%if(route==='/'){%>
 <link rel="stylesheet" href="/journey.css">
 <script defer src="/gsap.min.js"></script><script defer src="/journey.js"></script><script defer src="/story.js"></script>
 <%}%><%if(!management){%><link rel="stylesheet" href="/winter.css"><%}%></head>
-<body class="<%=management?'admin':route==='/'?'home':'inside'%>">
+<body data-close="<%=deadline.endOf('minute').toMillis()+1%>" data-form="<%=c.externalForm||''%>" class="<%=management?'admin':route==='/'?'home':'inside'%>">
 <a href="#main" class="skip">Skip to content</a>
 <%if(route==='/'&&c.announcementText){%><div class="announcement">❄　<%=closed||c.announcementText%>　❄</div><%}%>
 <header>
 <a class="brand" href="/"><img src="/mountains.svg" alt=""><%=c.eventName%></a>
 <%if(!management){%>
-<nav id="nav"><a href="/">Home</a><a href="/#about">About</a><a href="/#adventure">The Adventure</a><a href="/#activities">Activities</a><a href="/#faq">FAQs</a></nav>
+<nav id="nav"><a href="/">Home</a><a href="/#about">About</a><a href="/#adventure">Schedule</a><a href="/#houses">Houses</a><a href="/#professors">Professors</a><a href="/#faq">FAQs</a></nav>
 <a class="btn small" href="<%=c.externalForm||'/register'%>"><%=closed?'Registration':'Register Now'%></a>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">☰</button>
 <%}else if(route!='/admin/login'){%><nav><a href="/admin">Overview</a><a href="/admin/applications">Applications</a><%if(superuser){%><a href="/admin/settings">Settings</a><%}%><button id="logout">Sign out</button></nav><%}%>
@@ -28,16 +28,16 @@
 <div class="scenery"></div><canvas class="snow" aria-hidden="true"></canvas>
 <button id="motion" type="button" aria-pressed="true" hidden>❄ Snow on</button>
 <div class="intro">
-<div class="eyebrow">❄　FREE ONLINE CAMP · AGES 8–15</div>
+<div class="eyebrow">❄　FREE ONLINE CAMP · AGES 8–16</div>
 <h1><%if(c.eventName==='Winter Camp 2027'){%>Winter<br><span>Camp</span><%}else{%><%=c.eventName%><%}%></h1>
-<p>Make friends, design a robot and tell a story of your own. Join us for five days of winter fun on <%=c.platform%>.</p>
-<strong class="date"><%=dates%> · <%=hours%></strong>
+<p>Make friends, design a robot and tell a story of your own. Join three live classes on <%=c.platform%>, then take on challenges with your house.</p>
+<strong class="date"><%=dates%></strong>
 <div class="actions"><a class="btn" href="<%=closed?'#adventure':(c.externalForm||'/register')%>"><%=closed?'Start a challenge':c.externalForm?'Register for free':cta%> ✧</a><a class="btn outline" href="#about">Follow the trail ↓</a></div>
 </div></section>
-<%const tales=["Ho, ho, ho! See those footprints? Two campers just found a map in the snow. Let's follow them!","At the cabin, a shy camper waves. Can you help her find her superpower and make a friend?","A book pops open. Every page is blank! Who'll tell the first story? I think it's your turn.","What's that beeping? A little robot needs your help. Let's invent something together and learn about AI!","The wind blew our tower down! Gather your team. How high can you build it this time?","The trail ends at the talent show. Take a bow, explorers! Now, who's ready to collect their stars?"]; function story(i){%>
+<%const tales=["Ho, ho, ho! Follow those footprints to Winter Camp! Ask your parents to apply by December twenty-seventh.","On December twenty-eighth, Professor Manik welcomes us to our first live class. Let's meet our new friends!","It's December twenty-ninth! Bring your best story to our second live class. Who wants to go first?","Our third live class is on December thirtieth. Can you design a robot that helps your friends?","Three days of challenges await! Visit Hogwarts to chat with your house, tackle assignments and elect club presidents.","It's January third! Bring your parents to our graduation showcase. There's a prize for every camper!"]; function story(i){%>
 <div class="tale" data-chapter="<%=i%>">
 <img class="guide-pic" src="/scene5.webp" alt="Santa">
-<div><strong>Santa’s trail · <%=i===0?'The lost map':'Chapter '+i%></strong>
+<div><strong>Santa’s trail · <%=i===0?'Welcome to camp':'Chapter '+i%></strong>
 <p><%=tales[i]%></p><button class="listen" type="button" hidden>▶︎ Hear Santa</button></div></div>
 <%}%>
 <button id="silence" type="button" hidden>■ Stop narration</button>
@@ -45,19 +45,24 @@
 <div class="countdown"><b>Camp begins in</b><div id="clock" data-time="<%=start.toMillis()%>" data-end="<%=end.toMillis()%>"></div></div>
 <%story(0)%><p class="tip">Tap “Hear Santa” once and scroll to hear each new chapter.</p>
 <h2>About Winter Camp</h2>
-<p>Meet your campmates online and explore something new together each day. Try speaking up, experimenting with AI and leading your team through a puzzle.</p>
+<p>Spend a week with school students aged 8 to 16. You can join from your phone or laptop. Ask a parent or guardian to apply with you by 27 December 2026 at 11:59 PM IST.</p>
 </section>
-<section id="adventure" class="paper"><small><%=dates%> · <%=hours%> · <%=c.platform%></small><h2>Follow the snowy trail</h2>
+<section id="adventure" class="paper"><small><%=dates%> · Online</small><h2>Follow the snowy trail</h2>
+<div class="schedule">
+<article><b>28–30 December 2026</b><h3>Three live classes</h3>Join us on <%=c.platform%> on 28, 29 and 30 December, <%=hours%>.</article>
+<article><b>31 December – 2 January</b><h3>Hogwarts challenges</h3>Find your homework, complete assignments and chat with your house on Hogwarts, our camp communication platform.</article>
+<article><b>3 January 2027</b><h3>Graduation ceremony</h3>Bring your parents to the final showcase. We’ll announce and award prizes to every student.</article>
+</div>
 <p>Try a challenge at each stop. Collect five stars to unlock your printable explorer passport.</p>
 <div id="trail" hidden>
-<nav aria-label="Explore camp days">
-<%days.forEach(([name],i)=>{%><a href="#day<%=i%>" aria-label="Day <%=i+1%> · <%=name%>"><img src="/scene<%=i%>.webp" alt="">Day <%=i+1%></a><%})%>
+<nav aria-label="Explore camp stops">
+<%days.forEach(([name],i)=>{%><a href="#day<%=i%>" aria-label="Stop <%=i+1%> · <%=name%>"><img src="/scene<%=i%>.webp" alt="">Stop <%=i+1%></a><%})%>
 </nav>
 <p id="score" role="status">0 of 5 stars collected</p></div>
 <div id="activities"><%days.forEach(([name,place,items],i)=>{%>
 <article id="day<%=i%>" class="day">
-<div class="photo"><img src="/scene<%=i%>.webp" loading="lazy" alt="<%=name%>"><span>Day <%=i+1%></span></div>
-<div class="chapter"><small><%=start.plus({days:i}).toFormat('d LLLL')%> · <%= ['The snowy trail','The story cabin','The invention workshop','The teamwork lodge','The camp stage'][i]%></small>
+<div class="photo"><img src="/scene<%=i%>.webp" loading="lazy" alt="<%=name%>"><span>Stop <%=i+1%></span></div>
+<div class="chapter"><small><%=i===3?'31 December – 2 January':start.plus({days:i===4?6:i}).toFormat('d LLLL')%> · <%=i<3?'Live class '+(i+1):place%></small>
 <h3><%=name%></h3><%story(i+1)%>
 <ul><%for(let item of items){%><li><%=item%></li><%}%></ul><button class="play" hidden>Try challenge <%=i+1%> →</button></div></article><%})%></div>
 <button id="passport" hidden>View my explorer passport</button>
@@ -71,23 +76,27 @@
 <%days.forEach(([name],i)=>{%><p><img src="/scene<%=i%>.webp" alt=""> ★ <%=name%></p><%})%>
 <strong>All five preview challenges completed</strong></div>
 </section>
-<section class="night"><small>Find your team</small><h2>Four camp teams</h2><p>After selection, the camp team will assign each explorer to a team.</p>
-<div class="grid"><%houses.forEach((name,i)=>{%><article>
-<svg viewBox="0 0 120 140" width="125" aria-hidden="true"><path d="M60 5Q86 20 113 15V66Q112 110 60 135Q8 110 7 66V15Q34 20 60 5Z" fill="<%=['#8b1e2d','#5c3985','#164885','#183d32'][i]%>" stroke="#e9bf71" stroke-width="4"/><path fill="#ffdd91" d="<%=['M60 112L48 83 26 72 44 73 21 48 45 58 28 29 53 48 60 65 65 43 78 41 70 49 69 63 92 31 80 60 101 49 75 73 92 69 70 84Z','M22 89Q29 28 47 58T76 41L96 28 75 89Q67 104 56 75T22 89M26 98Q42 68 49 89T87 90Q57 123 48 97T26 98','M60 22L66 58 87 42 71 63 101 69 71 75 87 96 66 80 60 117 54 80 33 96 49 75 19 69 49 63 33 42 54 58Z','M60 27L83 62H72L91 84H77L96 99H64V111H56V99H24L43 84H29L48 62H37Z'][i]%>"/></svg>
-<h3>Team <%=name%></h3><%=['Courage and confidence','Imagination and creativity','Curiosity and exploration','Kindness and teamwork'][i]%></article><%})%></div>
-<div class="split"><img src="/chest.webp" alt="A treasure chest with a passport, medal and certificate" loading="lazy"><div><h2>What you’ll receive</h2><ul>
-<%for(const b of [end.diff(start.plus({days:4}),'hours').hours*5+' hours of interactive learning','Five themed experiences','Digital Winter Camp Passport','New friendships','Creative challenges','Participation certificate','A chance to showcase your talents','Digital recognition badges']){%><li><%=b%></li><%}%></ul></div></div></section>
-<section class="paper"><h2>Meet Your Mentors</h2><%if(!mentors.length){%>Mentors will be revealed soon.<%}%><div class="grid"><%for(const m of mentors){%><article><img width="120" loading="lazy" alt="" src="<%=m.profilePicture%>"><h3><%=m.name%></h3><%=m.designation%>, <%=m.organisation%><h4><%=m.sessionTopic%></h4><%=m.biography%></article><%}%></div>
+<section class="night" id="houses"><small>Find your team</small><h2>Our four camp houses</h2>
+<p>Every camper joins a house. On the Hogwarts app, you’ll vote for club presidents and other student leaders.</p>
+<div class="grid houses"><%houses.forEach((name,i)=>{%><article>
+<img src="/house<%=i%>.webp" alt="" loading="lazy">
+<h3><%=name%></h3><%=['Courage and confidence','Imagination and creativity','Curiosity and exploration','Kindness and teamwork'][i]%></article><%})%></div>
+<div class="split rewards"><img src="/rewards.webp" alt="A winter camp passport, medal, present and participation certificate" loading="lazy"><div><h2>What you’ll receive</h2><ul>
+<%for(const b of ['Three live classes on Google Meet','Three days of house challenges on Hogwarts','A digital Winter Camp Passport','A chance to perform with friends at the showcase','A participation certificate','A prize at graduation for every student']){%><li><%=b%></li><%}%></ul></div></div></section>
+<section class="paper" id="professors"><small>Meet your hosts</small><h2>Winter Camp professors</h2>
+<div class="faculty"><article><img src="/manik.webp" alt="Illustrated portrait of Professor Manik" loading="lazy"><div><h3>Professor Manik</h3><p>Manik will host most of the live classes and guide students through camp.</p><a href="https://www.linkedin.com/in/mrmanik/">Meet Manik on LinkedIn ↗</a></div></article>
+<%for(const m of mentors){%><article><img loading="lazy" alt="" src="<%=m.profilePicture%>"><div><h3><%=m.name%></h3><%=m.designation%>, <%=m.organisation%><h4><%=m.sessionTopic%></h4><%=m.biography%></div></article><%}%></div>
+<p>We’ll introduce visiting professors and guest speakers here as they’re confirmed.</p>
 <div class="wrap"><h2>A Message for Parents</h2><p>Camp is completely free. Approved adult facilitators supervise age-appropriate activities. Cameras are optional, and children never need to message mentors privately.</p><p>We require parental consent, keep participant details private and send all official communication to parents or guardians.</p><a href="/safety">Child safeguarding</a> · <a href="/privacy">Privacy policy</a></div></section>
-<section id="faq" class="split"><div><img loading="lazy" src="/scene0.webp" alt="Campers meeting in the snow"></div><div><h2>Frequently Asked Questions</h2><%questions.forEach((q,i)=>{%><details><summary><%=q%></summary><p><%=c.answers[i]%></p></details><%})%></div></section>
-<section class="final"><h2>See you at Winter Camp!</h2><a href="<%=c.externalForm||'/register'%>" class="btn"><%=cta%></a><p>A parent or guardian must complete registration<%=c.externalForm?' on Airtable':''%>.</p></section>
+<section id="faq" class="split"><div><img loading="lazy" src="/scene0.webp" alt="Campers meeting in the snow"></div><div><h2>Frequently Asked Questions</h2><%questions.forEach((q,i)=>{%><details><summary><%=q%></summary><p><%if(i===12&&c.contactEmail){%>Parents can email the organising team at <a href="mailto:<%=c.contactEmail%>"><%=c.contactEmail%></a>.<%}else{%><%=c.answers[i]%><%}%></p></details><%})%></div></section>
+<section class="final"><h2>See you at Winter Camp!</h2><a href="<%=c.externalForm||'/register'%>" class="btn"><%=cta%></a><p>Apply by 27 December 2026 at 11:59 PM IST. A parent or guardian must complete registration<%=c.externalForm?' on Airtable':''%>.</p></section>
 <%}else{%>
 <div class="panel"><div class="guide"><img src="/scene5.webp" alt="Santa"><div><h1><%=route==='/registration-success'?'Your Magical Application Has Arrived!':title%></h1>
 <%if(route==='/register'){%><p id="speech"><%=closed||'Complete your application to become a Winter Camp Explorer!'%></p><%}%></div></div>
-<%if(route==='/register'&&closed){%><h2><%=c.eventName%></h2><p><%=dates%> · <%=hours%><br>Live on <%=c.platform%> · Ages 8–15 · Free</p><p>Parents and guardians can check back here for updates.</p><a href="/#adventure">Explore all five days</a><%}%>
+<%if(route==='/register'&&closed){%><h2><%=c.eventName%></h2><p><%=dates%> · <%=hours%><br>Live on <%=c.platform%> · Ages 8–16 · Free</p><p>Parents and guardians can check back here for updates.</p><a href="/#adventure">Explore the schedule</a><%}%>
 <%if(route==='/register'&&c.externalForm&&!closed){%>
-<p><%=dates%> · <%=hours%> · <%=c.platform%></p>
-<p>For students aged 8–15. A parent or guardian must complete the free registration form on Airtable. Applying does not guarantee a seat.</p>
+<p><%=dates%> · Online</p>
+<p class="enrolment">Apply by 27 December 2026 at 11:59 PM IST. For students aged 8–16. A parent or guardian must complete the free registration form on Airtable. Applying does not guarantee a seat.</p>
 <a class="btn" href="<%=c.externalForm%>">Open Airtable registration ↗</a>
 <%}else if(route==='/register'&&!closed){%><%-include('wizard.ejs',{icons})%>
 <%}else if(route==='/registration-success'){%><div class="celebrate" aria-hidden="true">✦　✧　❄　✦　✶　✧　❄　✦</div><div class="envelope">✉<i class="seal">✦</i></div><h2>Thank you for applying to <%=c.eventName%>!</h2><p>Reference <b><%=receipt%></b> · Submitted · <%=dates%></p>Our team will review your application and contact your parent or guardian to verify permission and share next steps. A place is not guaranteed.<p>Your adventure is one step closer!</p>
@@ -96,7 +105,7 @@
 <%}else if(route==='/privacy'){%><p>Applications and portraits are scheduled for deletion <%=c.retentionDays%> days after camp. To withdraw consent or request deletion, send the application reference from the guardian’s registered email to the organiser.</p><%}%>
 <p>Version <%=c[route==='/privacy'?'privacyPolicyVersion':route.slice(1)+'Version']%> · <%if(c.contactEmail){%><a href="mailto:<%=c.contactEmail%>?subject=Guardian%20request"><%=c.contactEmail%></a><%}else{%>Official contact pending organiser review<%}%></p><%}%>
 <p><a href="/">Return to homepage</a></p></div><%}%></main>
-<%if(!management){%><footer><strong>© <%=c.eventName%> · Organised by <%=c.organiserName%></strong><p><%=dates%> · <%=hours%> · <%=c.platform%> · <%=c.capacity%> seats</p>
+<%if(!management){%><footer><strong>© <%=c.eventName%> · Organised by <%=c.organiserName%></strong><p><%=dates%> · Online · <%=c.capacity%> seats</p>
 <%if(c.contactEmail){%><p><a href="mailto:<%=c.contactEmail%>"><%=c.contactEmail%></a></p><%}%><%=c.contactPhone%>
 <a href="/privacy">Privacy</a> · <a href="/terms">Participation terms</a> · <a href="/safety">Child safeguarding</a></footer><%}%>
 <div role="alert" id="error" hidden></div>

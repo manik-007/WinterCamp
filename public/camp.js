@@ -266,3 +266,24 @@ if ($("#export"))
     );
     location.assign(base + "export?" + q);
   };
+
+// Airtable owns submissions. Retire the public links after the last eligible minute.
+if (document.body.dataset.form) {
+  const cutoff = Number(document.body.dataset.close);
+  function updateRegistration() {
+    if (!Number.isFinite(cutoff)) return;
+    if (Date.now() < cutoff) {
+      setTimeout(updateRegistration, Math.min(60000, cutoff - Date.now()));
+      return;
+    }
+    for (const a of document.links) {
+      if (a.href !== document.body.dataset.form) continue;
+      a.href = "/#adventure";
+      a.textContent = "View schedule";
+    }
+    for (const node of all(".announcement,.final p,.enrolment,#speech")) {
+      node.textContent = "Applications are closed.";
+    }
+  }
+  updateRegistration();
+}

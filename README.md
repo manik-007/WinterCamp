@@ -1,6 +1,6 @@
 # Winter Camp 2027
 
-A server-rendered Node application for a five-day virtual camp. Express, EJS, browser JavaScript and CSS serve the site. Prisma 6 manages SQLite. Sharp converts optional portraits to private square WebP files. The old static site and Airtable flow have been replaced. GitHub Pages cannot run this app.
+A server-rendered Node application for a seven-day virtual camp. Express, EJS, browser JavaScript and CSS serve the site. Prisma 6 manages SQLite. Sharp converts optional portraits to private square WebP files. The public Vercel build links to Airtable. GitHub Pages cannot run this app.
 
 ## Development
 
@@ -73,3 +73,7 @@ This target serves public information, challenges, links to the organiser’s Ai
 ## Snow trail
 
 The home page uses the original snowy cabin artwork and Fredoka font. Six opt-in, AI-generated Santa narration clips play from the site itself. No visitor audio is captured. The story copy in views/page.ejs matches public/story0.mp3 through story5.mp3. To test chapter switching and stop controls, run python story_test.py with the same static test server as journey_test.py.
+
+## December 2026 cohort
+
+The public camp runs 28 December 2026 through 3 January 2027. Registration links retire in the browser at midnight IST on 28 December. Close the external Airtable form separately. Check that its age choices include 16. For the static site add confirmed visitors to visiting-professors.json with name, designation, organisation, sessionTopic, biography, profilePicture (path to an approved public image) and isPublished (true). Redeploy after changes. Existing installs of the private Node service keep their saved event settings. Update those dates, deadline and answers via admin settings before using that service.
