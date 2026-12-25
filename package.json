@@ -9,7 +9,8 @@
     "start": "node --env-file=.env server.js",
     "admin": "node --env-file=.env cli.js admin",
     "seed": "node --env-file=.env cli.js seed",
-    "purge": "node --env-file=.env cli.js purge"
+    "purge": "node --env-file=.env cli.js purge",
+    "build": "node build.js"
   },
   "repository": {
     "type": "git",
@@ -33,6 +34,7 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
+    "gsap": "^3.15.1",
     "helmet": "^9.0.0",
     "luxon": "^3.7.2",
     "multer": "^2.5.0",

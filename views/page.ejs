@@ -1,4 +1,4 @@
-<% const title=({'/':'Free Virtual Winter Camp for School Students','/register':'Your Journey Begins Here','/registration-success':'Application received','/privacy':'Privacy policy','/terms':'Participation terms','/safety':'Child safeguarding policy'})[route]||'Administration', human=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase()).replace('Created At','Registration date'),cta=closed||'Begin Your Adventure',icons=['🧙','🧭','☃️','🦌','🐧','🦉','🐻‍❄️','🦊'],base='/api/admin/' %>
+<% const title=({'/':'Free Virtual Winter Camp for School Students','/register':'Your Journey Begins Here','/registration-success':'Application received','/privacy':'Privacy policy','/terms':'Participation terms','/safety':'Child safeguarding policy'})[route]||'Administration', human=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase()).replace('Created At','Registration date'),cta=closed?'Registration details':'Begin Your Adventure',icons=['🧙','🧭','☃️','🦌','🐧','🦉','🐻‍❄️','🦊'],base='/api/admin/' %>
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,7 +14,7 @@
 <a class="brand" href="/"><img src="/star.svg" alt=""><%=c.eventName%></a>
 <%if(!management){%>
 <nav id="nav"><a href="/">Home</a><a href="/#about">About</a><a href="/#adventure">The Adventure</a><a href="/#activities">Activities</a><a href="/#faq">FAQs</a></nav>
-<a class="btn small" href="/register"><%=closed?'Closed':'Register Now'%></a>
+<a class="btn small" href="/register"><%=closed?'Registration':'Register Now'%></a>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">☰</button>
 <%}else if(route!='/admin/login'){%><nav><a href="/admin">Overview</a><a href="/admin/applications">Applications</a><%if(superuser){%><a href="/admin/settings">Settings</a><%}%><button id="logout">Sign out</button></nav><%}%>
 </header>
@@ -59,6 +59,7 @@
 <%}else{%>
 <div class="panel"><div class="guide"><img src="/small-santa.webp" alt="Santa"><div><h1><%=route==='/registration-success'?'Your Magical Application Has Arrived!':title%></h1>
 <%if(route==='/register'){%><p id="speech"><%=closed||'Complete your application to become a Winter Camp Explorer!'%></p><%}%></div></div>
+<%if(route==='/register'&&closed){%><h2><%=c.eventName%></h2><p><%=dates%> · <%=hours%><br>Live on <%=c.platform%> · Ages 8–15 · Free</p><p>Parents and guardians can check back here for updates.</p><a href="/#adventure">Explore all five days</a><%}%>
 <%if(route==='/register'&&!closed){%><%-include('wizard.ejs',{icons})%>
 <%}else if(route==='/registration-success'){%><div class="celebrate" aria-hidden="true">✦　✧　❄　✦　✶　✧　❄　✦</div><div class="envelope">✉<i class="seal">✦</i></div><h2>Thank you for applying to <%=c.eventName%>!</h2><p>Reference <b><%=receipt%></b> · Submitted · <%=dates%></p>Our team will review your application and contact your parent or guardian to verify permission and share next steps. A place is not guaranteed.<p>Your adventure is one step closer!</p>
 <%}else if(route!='/register'){%><%if(!c.reviewed){%><b>Draft for organiser review before public launch</b><%}%><p class="policy"><%=c[route.slice(1)]%></p>

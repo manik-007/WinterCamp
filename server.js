@@ -68,6 +68,7 @@ app.use(
 );
 app.enable("case sensitive routing");
 app.use(express.static("public"));
+app.get("/gsap.min.js", (r,s)=>s.sendFile(path.resolve("node_modules/gsap/dist/gsap.min.js")));
 for (const font of ["cinzel", "nunito", "cormorant-garamond"])
   app.use(
     "/fonts",
