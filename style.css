@@ -55,3 +55,4 @@ strong{font-size:11px;letter-spacing:1px}
 .hero{padding-bottom:68vw;background-image:linear-gradient(#c1e7fc,transparent),url(camp.webp);background-size:100% 16vw,160% auto;background-position:center bottom 51.2vw,right bottom}
 }
 @media(min-width:851px) and (max-width:1050px){.copy strong{font-size:11px;letter-spacing:1px}}
+a[href^="https"]{text-decoration:underline;text-underline-offset:3px}
