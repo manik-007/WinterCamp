@@ -63,3 +63,9 @@ npm audit
 ```
 
 The suite exercises phone and desktop submissions, validation, private photo and avatar handling, server restart, permission checks, admin routes, CSRF, notes, exports, admission limits, withdrawals and deletion. Run it after dependency upgrades. Prisma configuration dependencies are pinned via npm overrides for patched versions. Fonts are served locally from Fontsource packages under their bundled licenses. The illustrations are original generated artwork and hand-coded crests.
+
+## Vercel public site
+
+The Git-connected Vercel project builds public HTML from the shared EJS view and event.js with npm run build. vercel.json selects dist and clean URLs. Use the repository root, Node 24 and the Other preset. The canonical site is https://wintercamp.girlsleadingtech.com. No secrets or database are required for this build. To test the adventure, run python -m http.server 4590 -d dist and run python journey_test.py in a second terminal. Set CAMP_URL to check a deployed build.
+
+This target serves public information, challenges, the registration status and draft policy pages. It does not run Express or use the local admin settings, private media or database. Challenge progress is in memory only. For native registrations deploy the full Node service described above with durable storage, complete policy approval, and route the site to that service. Do not enable forms by editing static HTML. Never upload a database to Vercel.

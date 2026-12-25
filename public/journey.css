@@ -1,0 +1,170 @@
+canvas.snow {
+  width: 100%;
+  height: 100%;
+  animation: none;
+  background: none;
+  opacity: 1;
+}
+#motion {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  font-size: 14px;
+  color: var(--cream);
+  border: 1px solid #fff6;
+  background: #071127bd;
+  border-radius: 30px;
+  padding: 6px 15px;
+}
+.quiet *,
+.quiet *::after,
+.quiet *::before {
+  animation: none !important;
+  transition: none !important;
+}
+#trail nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(5px, 2vw, 28px);
+  margin: 28px auto 10px;
+}
+#trail a {
+  position: relative;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: clamp(12px, 2vw, 16px);
+}
+#trail img {
+  display: block;
+  width: min(15vw, 90px);
+  border-radius: 50%;
+  border: 3px solid #b88736;
+  transition: transform 0.25s;
+  box-shadow: 0 5px 13px #64360730;
+  margin-bottom: 6px;
+}
+#trail a:hover {
+  color: var(--red);
+}
+#trail a:hover img {
+  transform: translateY(-5px);
+}
+.earned:after {
+  content: "★";
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #fff3ae;
+  background: var(--red);
+  border-radius: 50%;
+  width: 1.5em;
+}
+#score {
+  font-weight: bold;
+  color: var(--red);
+}
+.day {
+  scroll-margin-top: 70px;
+}
+.play {
+  border-radius: 24px;
+  background: var(--red);
+  font-size: 15px;
+  padding: 10px 18px;
+}
+#quest {
+  position: fixed;
+  width: min(92%, 490px);
+  max-height: 90svh;
+  background: radial-gradient(#fffaf0, #f5e6cc);
+  border: 5px double #b38135;
+  color: #271913;
+  border-radius: 18px;
+  padding: 26px;
+  text-align: center;
+  overscroll-behavior: contain;
+}
+#quest::backdrop {
+  background: #050c21d9;
+  backdrop-filter: blur(5px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.close {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  color: #60131a;
+  font-size: 28px;
+  background: none;
+}
+#badge {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+#quest small {
+  margin: 10px 0;
+}
+#answers {
+  display: grid;
+  gap: 10px;
+}
+#answers button {
+  background: #fffaf1;
+  color: #271913;
+  border-color: #97733b;
+}
+#answers button:hover {
+  background: #ffeac0;
+}
+#hint {
+  margin: 15px 0 0;
+}
+#forward {
+  margin-top: 16px;
+}
+@media (max-width: 740px) {
+  #motion {
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+  }
+  #quest {
+    padding: 22px 14px;
+  }
+  #badge {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media print {
+  body:has(#passport:not([hidden]))
+    :is(
+      header,
+      footer,
+      .announcement,
+      .skip,
+      main > section:not(#adventure),
+      #adventure > *:not(#award)
+    ) {
+    display: none !important;
+  }
+  body:has(#passport:not([hidden])) #award {
+    display: block !important;
+    border: 5px double #856835;
+    padding: 25px;
+    color: #251900;
+  }
+  #award img {
+    width: 65px;
+    vertical-align: middle;
+    border-radius: 50%;
+  }
+  #quest::backdrop {
+    background: transparent;
+    backdrop-filter: none;
+  }
+}

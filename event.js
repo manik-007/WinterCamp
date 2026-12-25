@@ -1,4 +1,4 @@
-const {DateTime:D}=require("luxon");
+const { DateTime: D } = require("luxon");
 const defaults = {
   eventName: "Winter Camp 2027",
   eventDescription:
@@ -76,4 +76,13 @@ function timing(c) {
     deadline: c.registrationDeadline ? date(c, c.registrationDeadline) : start,
   };
 }
-module.exports={defaults,houses,statuses,verify,date,now,timing,...require("./content.json")};
+module.exports = {
+  defaults,
+  houses,
+  statuses,
+  verify,
+  date,
+  now,
+  timing,
+  ...require("./content.json"),
+};
