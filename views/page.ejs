@@ -101,7 +101,7 @@
 <a class="btn" href="<%=c.externalForm%>">Open Airtable registration ↗</a>
 <%}else if(route==='/register'&&!closed){%><%-include('wizard.ejs',{icons})%>
 <%}else if(route==='/registration-success'){%><div class="celebrate" aria-hidden="true">✦　✧　❄　✦　✶　✧　❄　✦</div><div class="envelope">✉<i class="seal">✦</i></div><h2>Thank you for applying to <%=c.eventName%>!</h2><p>Reference <b><%=receipt%></b> · Submitted · <%=dates%></p>Our team will review your application and contact your parent or guardian to verify permission and share next steps. A place is not guaranteed.<p>Your adventure is one step closer!</p>
-<%}else if(route!='/register'){%><%if(!c.reviewed){%><b>Draft for organiser review before public launch</b><%}%><p class="policy"><%=c[route.slice(1)]%></p>
+<%}else if(route!='/register'){%><%if(!c.reviewed && !c.externalForm){%><b>Draft for organiser review before public launch</b><%}%><p class="policy"><%=c[route.slice(1)]%></p>
 <%if(route==='/privacy'&&c.externalForm){%><a href="https://www.airtable.com/privacy">Airtable privacy policy</a>
 <%}else if(route==='/privacy'){%><p>Applications and portraits are scheduled for deletion <%=c.retentionDays%> days after camp. To withdraw consent or request deletion, send the application reference from the guardian’s registered email to the organiser.</p><%}%>
 <p>Version <%=c[route==='/privacy'?'privacyPolicyVersion':route.slice(1)+'Version']%> · <%if(c.contactEmail){%><a href="mailto:<%=c.contactEmail%>?subject=Guardian%20request"><%=c.contactEmail%></a><%}else{%>Official contact pending organiser review<%}%></p><%}%>

@@ -1,0 +1,32 @@
+Privacy policy
+Effective 25 December 2026 · Version 2.0
+
+Who is responsible
+Girls Leading Tech organises Winter Camp for school students aged 8–16. Parents and guardians can contact girlsleadingtech@gmail.com about privacy, registration or their child’s information.
+
+Registration and participation
+A parent or authorised guardian should complete the application with the child. Please provide the information requested in the registration form only. We use application responses to review eligibility, organise sessions and houses, communicate with guardians, support participation and prepare certificates and prizes. Applying does not guarantee admission.
+
+Depending on the questions you answer, the organiser may receive student and guardian names, age, school class, contact details, learning interests, availability, device preferences and optional information. A real photograph is optional. Do not submit identity documents, precise home addresses, detailed medical information or a child’s personal contact number. For accessibility arrangements, ask the team to contact you privately.
+
+Where information goes
+Airtable hosts the registration form and stores submissions for the organiser. The public camp website does not store application responses in its own database. The organising team can access submissions through Airtable. Google Meet supports live classes, and Hogwarts is the camp communication platform for house discussions, homework and assignments. Participation in those services may involve account, message, assignment and technical information under their own privacy terms. We will share access instructions through official camp communication.
+
+Limit what you post in shared spaces. Other participants may see your display name, messages, contributions and any camera or microphone content you choose to share. Use a first name or agreed camp display name where possible. Cameras are optional.
+
+Access and use
+Application information is for camp administration and authorised staff who need it. We do not publish a participant directory or registration portraits. We do not sell children’s information or use it for advertising or behavioural profiling. We may disclose necessary information to service providers that operate the camp platforms or to appropriate authorities when legally required or necessary to address a safety concern.
+
+Photos, recordings and publicity
+Registration does not grant permission for public promotional use of a child’s image or work. Any proposed recording or publicity use must be explained separately and require specific guardian permission. Declining optional publicity permission will not affect participation. Participants must not record or distribute other children’s images, messages or work.
+
+Website and narration
+The public website does not use advertising trackers. Hosting providers may process technical request information, such as IP addresses and browser details, for delivery and security. Preview challenge answers remain in page memory and reset when the page reloads. Narration starts only when selected. It uses your browser or device speech service, whose operation depends on your browser and settings. We do not record microphone input.
+
+Retention and requests
+Our retention target for routine application information and optional portraits is 90 days after camp ends. The organiser must carry out deletion in Airtable and other camp systems. This website cannot automatically delete those external records. Information needed to resolve a safety concern, dispute or legal obligation may be kept longer, with access restricted to those who need it. External providers may retain backups or technical records under their own terms.
+
+A guardian may ask to access or correct their child’s information, withdraw optional permission, withdraw the application or request deletion by emailing girlsleadingtech@gmail.com. Use the guardian email supplied during registration and include the application reference if available. Please do not send identity documents. We may ask for proportionate information to confirm the request is authorised and explain any limitation on deletion. Withdrawing information essential to running the camp may prevent further participation.
+
+Changes
+We will update the date and version when this policy changes and communicate material changes affecting registered families through official camp channels.

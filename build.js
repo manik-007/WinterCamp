@@ -6,8 +6,10 @@ const origin = "https://wintercamp.girlsleadingtech.com";
 const c = {
   ...event.defaults,
   externalForm: "https://airtable.com/appHv5TOgjkFlK6ed/pagjyXjwgopxYkfW7/form",
-  privacy:
-    "A parent or guardian should complete registration on Airtable. Airtable hosts the form and processes the information submitted there for the organiser. The camp website does not receive a copy of the answers. Please review the form and Airtable’s privacy policy before entering personal information. The interactive challenges do not send or store your answers.",
+  privacy: fs.readFileSync("policies/privacy.txt", "utf8"),
+  safety: fs.readFileSync("policies/safety.txt", "utf8"),
+  privacyPolicyVersion: "2.0",
+  safetyVersion: "2.0",
 };
 c.answers = [...c.answers];
 c.answers[10] =
