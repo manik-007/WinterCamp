@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "name": "Professor Gracey Duggar",
+    "designation": "Visiting professor",
+    "organisation": "",
+    "sessionTopic": "",
+    "biography": "Session details will be announced soon.",
+    "profilePicture": "/gracey.webp",
+    "linkedin": "https://www.linkedin.com/in/gracey-dugar/",
+    "isPublished": true
+  },
+  {
+    "name": "Professor Vanshika Anam",
+    "designation": "Visiting professor",
+    "organisation": "",
+    "sessionTopic": "",
+    "biography": "Session details will be announced soon.",
+    "profilePicture": "/vanshika.webp",
+    "linkedin": "https://www.linkedin.com/in/vanshikaanam/",
+    "isPublished": true
+  },
+  {
+    "name": "Professor Vanshika Sriyaa Narasimhadevara",
+    "designation": "Visiting professor",
+    "organisation": "",
+    "sessionTopic": "",
+    "biography": "Session details will be announced soon.",
+    "profilePicture": "/sriyaa.webp",
+    "linkedin": "https://www.linkedin.com/in/vaishnavi-sriyaa-narasimhadevara-ba3425295/",
+    "isPublished": true
+  }
+]
