@@ -590,3 +590,4 @@ footer a:hover {
     width: 80%;
   }
 }
+.faculty-placeholder{display:grid;place-items:center;background:#d9efff;color:#10365c;border-radius:24px;width:35%;min-height:150px;flex-shrink:0;font:700 42px Fredoka}

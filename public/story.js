@@ -1,7 +1,20 @@
 (() => {
   const scenes = [...document.querySelectorAll(".tale")];
-  const speaker = new Audio();
-  const silence = document.querySelector("#silence");
+  const speaker = {
+ paused:true, ended:false, src:'',
+ pause(){speechSynthesis.cancel();this.paused=true},
+ play(){
+ const chapter=Number(this.src.match(/story(\d+)/)[1]);
+ const text=scenes[chapter].querySelector('p').textContent;
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.rate=.95;utterance.pitch=1.25;
+ this.paused=false;this.ended=false;
+ utterance.onend=()=>{this.ended=true;this.paused=true;this.onended?.()};
+ speechSynthesis.speak(utterance);
+ return Promise.resolve();
+ }
+ };
+ const silence = document.querySelector("#silence");
   silence.onclick = stop;
   speaker.preload = "none";
   let enabled = false,
@@ -12,7 +25,7 @@
     enabled = false;
     speaker.pause();
     silence.hidden = true;
-    if (current) current.querySelector("button").textContent = "▶︎ Hear Santa";
+    if (current) current.querySelector("button").textContent = "▶︎ Hear Penguin";
     current = null;
   }
   function play(scene) {
@@ -31,7 +44,7 @@
   };
   for (const scene of scenes) {
     const button = scene.querySelector("button");
-    button.hidden = false;
+    button.hidden = !("speechSynthesis" in window);
     button.onclick = () => {
       if (enabled && current === scene && !speaker.ended) stop();
       else play(scene);
